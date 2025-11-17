@@ -1,5 +1,0 @@
-- [ ] Add modal HTML structure to index.html
-- [ ] Add modal CSS styles to style.css
-- [ ] Update script.js to handle modal opening with specific content for each icon
-- [ ] Test the modal functionality
-- [x] Move Notice Board tab to the right side of the screen
