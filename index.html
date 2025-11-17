@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deep Thought - 1</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">
+            <img src="https://deepthought.education/assets/images/logo/logo.svg" alt="DeepThought Logo" class="logo-img">
+        </div>
+        <div class="nav-links">
+            <span id="home-icon" class="material-icons">home</span>
+            <span id="settings-icon" class="material-icons">settings</span>
+            <span id="notifications-icon" class="material-icons">notifications</span>
+            <div id="profile-icon" class="profile-icon">R</div>
+        </div>
+    </header>
+    
+
+    <div class="main-content-wrapper">
+        <div class="panel-container">
+            <div id="left-panel" class="side-panel" aria-hidden="true" style="margin: 0; width: 350px;">
+                <div class="panel-head" style="background: black; ">
+                    <h3 style="color: white; align-content: center; ">Journey Board</h3>
+                    <span id="left-close" class="material-icons close-btn" style="color: white;">close</span>
+                </div>
+                <div id="left-content" class="panel-body" >
+                    <div class="placeholder">Loading journey items...</div>
+                </div>
+            </div>
+
+            <div id="right-panel" class="side-panel" aria-hidden="true" >
+                <div class="panel-head" style="background: black; text-align: center">
+                    <h3 style="color: white;">Notice Board</h3>
+                    <span id="right-close" class="material-icons close-btn" style="color: white;">close</span>
+                </div>
+                <div id="right-content" class="panel-body">
+                    <div class="placeholder">Loading notices...</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <button class="submit-task-btn" style="width: 140px;">Submit Task</button>
+            <div class="task-header">
+                <div class="task-info">
+                    <h1 id="task-title">Task Title Placeholder</h1>
+                    <p id="task-description">Task Description Placeholder</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+     <main id="asset-list" class="asset-grid">
+                </main>
+     <div class="task-controls">
+        <div class="left-side">
+  <button id="left-tab" class="panel-tab">
+    Journey Board
+</button>
+</div>
+ <div class="right-side">
+ <button id="right-tab" class="panel-tab">
+    Notice Board
+</button>
+</div>
+
+    <template id="asset-template">
+        <div class="asset-card">
+            <div class="card-head">
+                <div class="asset-tag-group">
+                    <div class="asset-tag">TAG</div>
+                    <div class="asset-title-group">
+                        <h2 class="asset-title">Asset Title</h2>
+                    </div>
+                </div>
+                <button class="card-toggle" aria-expanded="false" aria-controls="card-body">
+                    <span class="material-icons">keyboard_arrow_down</span>
+                </button>
+            </div>
+            <div class="card-body" id="card-body">
+                <p class="asset-description">Asset Description Placeholder</p>
+                <div class="asset-media"></div>
+                <div class="asset-interact"></div>
+            </div>
+        </div>
+    </template>
+
+    <template id="input-asset-template">
+        <div class="input-asset-container">
+            <div class="asset-description-box">
+                <p class="desc-text"></p>
+            </div>
+            
+            <h4 class="input-label">Title</h4>
+            <input type="text" class="input-title-field" placeholder="Enter title here..." />
+            
+            <h4 class="input-label">Content</h4>
+            <div class="rich-text-wrapper">
+                <div class="editor-toolbar">
+                    <span class="material-icons">folder</span>
+                    <span class="material-icons">edit</span>
+                    <span class="material-icons">visibility</span>
+                    <span class="material-icons">add</span>
+                    <span class="material-icons">format_align_left</span>
+                    <span class="toolbar-text">Paragraph</span>
+                    <span class="material-icons" style="margin-left: auto;">more_horiz</span>
+                </div>
+                <textarea class="editor-content" placeholder="Start writing your content here..."></textarea>
+            </div>
+            
+            <div class="action-bar"></div>
+        </div>
+    </template>
+
+    <template id="display-asset-template">
+        <div class="display-asset-container">
+            <div class="asset-description-box">
+                <p class="desc-text"></p>
+            </div>
+            
+            <div class="expandable-content-area">
+                <div class="expandable-section">
+                    <div class="section-header" data-id="1">
+                        <span class="material-icons arrow-icon">expand_less</span>
+                        <h5 class="section-title">Introduction</h5>
+                    </div>
+                    <div class="section-body" style="display: block;">
+                        <p>The 4SA Method , How to bring a idea into progress?</p>
+                        <button class="see-more-btn">See More</button>
+                    </div>
+                </div>
+                 <div class="expandable-section">
+                    <div class="section-header" data-id="2">
+                        <span class="material-icons arrow-icon rotated">expand_less</span>
+                        <h5 class="section-title">Thread A</h5>
+                    </div>
+                    <div class="section-body" style="display: none;">
+                        <p>How are you going to develop your strategy? Which method are you going to use to develop a strategy? What if the project is lengthy?</p>
+                        <button class="see-more-btn">See More</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template id="threadbuild-asset-template">
+        <div class="threadbuild-container">
+            <div class="asset-description-box">
+                <p class="desc-text"></p>
+            </div>
+            
+            <div class="thread-section">
+                <div class="thread-header">
+                    <span class="material-icons arrow-icon">expand_less</span>
+                    <h5 class="thread-title">Thread A</h5>
+                </div>
+                <div class="thread-body">
+                    
+                    <div class="dual-input-row">
+                        <div class="input-card">
+                            <label>Sub thread 1</label>
+                            <textarea placeholder="Enter Text here"></textarea>
+                        </div>
+                        <div class="input-card">
+                            <label>Sub Interpretation 1</label>
+                            <textarea placeholder="Enter Text here"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="thread-controls">
+                        <div class="control-icons">
+                            <span class="material-icons">lightbulb</span>
+                            <span class="material-icons">chat</span>
+                            <span class="material-icons">help_outline</span>
+                            <span class="material-icons">file_download</span>
+                        </div>
+                        <div class="control-dropdowns">
+                            <select class="styled-dropdown">
+                                <option>Select Categ</option>
+                            </select>
+                            <select class="styled-dropdown">
+                                <option>Select Proces</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <button class="sub-thread-btn">
+                        <span class="material-icons">add</span> Sub-thread
+                    </button>
+                    
+                    <div class="summary-card">
+                        <label>Summary for Thread A</label>
+                        <textarea placeholder="Enter Text Here"></textarea>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="action-bar"></div>
+        </div>
+    </template>
+    <div class="floating-buttons">
+
+    <div id="help-fab" class="fab">
+        <span class="material-icons">help</span>
+    </div>
+
+    <div id="group-fab" class="fab">
+        <span class="material-icons">group</span>
+    </div>
+
+    <div id="event-fab" class="fab">
+        <span class="material-icons">event</span>
+    </div>
+
+</div>
+
+
+    <!-- Modal Structure -->
+    <div id="icon-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
